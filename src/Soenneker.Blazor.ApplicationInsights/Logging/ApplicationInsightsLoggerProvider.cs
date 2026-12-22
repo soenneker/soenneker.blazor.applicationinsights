@@ -8,10 +8,6 @@ namespace Soenneker.Blazor.ApplicationInsights.Logging;
 [ProviderAlias("BrowserApplicationInsights")]
 public sealed class ApplicationInsightsLoggerProvider : ILoggerProvider
 {
-    private static readonly object _errorSeverity = 3;
-    private static readonly object _criticalSeverity = 4;
-    private static readonly object _defaultEventId = 0;
-
     private IJSObjectReference? _module;
 
     internal void Connect(IJSObjectReference module) => _module = module;
@@ -34,8 +30,8 @@ public sealed class ApplicationInsightsLoggerProvider : ILoggerProvider
 
         try
         {
-            object?[] args = [message, exception?.ToString(), exception?.GetType().FullName, level == LogLevel.Critical ? _criticalSeverity : _errorSeverity,
-                category, eventId.Id == 0 ? _defaultEventId : eventId.Id, eventId.Name];
+            object?[] args = [message, exception?.ToString(), exception?.GetType().FullName, level == LogLevel.Critical ? 4 : 3,
+                category, eventId.Id, eventId.Name];
 
             if (module is IJSInProcessObjectReference synchronousModule)
                 synchronousModule.InvokeVoid("trackError", args);
